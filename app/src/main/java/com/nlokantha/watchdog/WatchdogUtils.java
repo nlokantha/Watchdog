@@ -1,6 +1,8 @@
 package com.nlokantha.watchdog;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.util.Log;
 
 import java.io.BufferedReader;
 import java.io.DataOutputStream;
@@ -8,8 +10,9 @@ import java.io.File;
 import java.io.FileReader;
 
 public class WatchdogUtils {
+    @SuppressLint("SdCardPath")
     private static final String HEARTBEAT_FILE =
-            "/data/local/tmp/app_heartbeat.txt";
+            "/sdcard/C3DSS/app_heartbeat.txt";
 
     private static final long MAX_DELAY = 3 * 60 * 1000; // 3 minutes
 
@@ -39,6 +42,7 @@ public class WatchdogUtils {
 
     private static void reboot() {
         try {
+            Log.d("Watchdog", "try to reboot");
             Process p = Runtime.getRuntime().exec("su");
             DataOutputStream os = new DataOutputStream(p.getOutputStream());
             os.writeBytes("reboot\n");
