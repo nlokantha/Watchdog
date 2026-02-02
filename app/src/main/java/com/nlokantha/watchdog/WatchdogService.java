@@ -5,6 +5,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
+import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
@@ -18,7 +19,7 @@ public class WatchdogService extends Service {
     private static final long INITIAL_DELAY = 2 * 60 * 1000; // 2 minutes
     private Handler handler;
 
-    private static final String TAG = "WATCHDOG";
+    private static final String TAG = "AppWatchdog";
 
     @Override
     public void onCreate() {
@@ -59,7 +60,11 @@ public class WatchdogService extends Service {
                     .build();
         }
 
-        startForeground(1, notification);
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(1, notification);
+        }
     }
 
     @Nullable
